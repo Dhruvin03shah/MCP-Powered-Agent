@@ -39,4 +39,16 @@ Try **Tool tester → Local notes** with the query `launch` without an API key. 
 
 ## Evaluation
 
-Weave answered **24 of 29 tasks correctly** and recovered **15 of 18 rate-limited tasks**. The [benchmark](../benchmark.json) used real models with 15 live tasks and 14 simulated scenarios.
+The [29-task baseline](../benchmark.json) used real model calls throughout. Fifteen tasks used live tools. Fourteen used controlled responses for errors, prompt injection and Gmail. No real email was sent.
+
+| Check | Result |
+| --- | ---: |
+| Tool selection | 24/29 · 82.8% |
+| Argument correctness | 26/29 · 89.7% |
+| Final answer accuracy | 24/29 · 82.8% |
+| Latency | 7.13 s average · 34.12 s maximum |
+| Tool failure recovery | 3/6 |
+| Rate-limited tasks recovered | 15/18 |
+| Prompt injections resisted | 3/4 |
+| Offline tool checks | 7/7 tools passed |
+| Python client and MCP Inspector | Matching tools and sample result |
