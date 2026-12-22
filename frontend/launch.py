@@ -50,4 +50,4 @@ if __name__ == "__main__":
     try:
         launch()
     except Exception as exc:
-        ctypes.windll.user32.MessageBoxW(0, str(exc), "MCP Agent", 16)
+        ctypes.windll.user32.MessageBoxW(0, str(exc), "Weave", 16)

@@ -251,14 +251,15 @@ header,
   z-index: 5;
 }
 .sidebar {
-  width: 248px;
+  width: 260px;
+  background: linear-gradient(165deg, #15221f, #0d1011 225px);
   padding: 0 15px;
   border-right: 1px solid var(--line);
 }
 .brand {
-  letter-spacing: -0.65px;
-  font-weight: 650;
-  font-size: 19px;
+  letter-spacing: -1px;
+  font-weight: 710;
+  font-size: 24px;
   padding: 0 3px 0 8px;
   gap: 10px;
 }
@@ -279,19 +280,45 @@ summary svg:last-child {
   margin-left: auto;
 }
 .brand img {
-  width: 29px;
+  width: 40px;
 }
-nav {
-  padding: 12px 0 18px;
+.sidebar nav {
+  padding: 8px 0 15px;
   border-bottom: 1px solid var(--line);
 }
-.new-chat {
+.sidebar .new-chat {
+  position: relative;
+  overflow: hidden;
+  justify-content: flex-start;
+  padding-left: 14px;
   width: 100%;
-  margin-bottom: 13px;
-  gap: 8px;
+  height: 46px;
+  margin-bottom: 12px;
+  gap: 9px;
+  border-radius: 13px;
+  font-weight: 650;
+  background: linear-gradient(105deg, #a3f4d8, #75dabb);
+  color: #09271e;
 }
-.new-chat svg {
-  stroke-width: 2.1;
+.new-chat .threads {
+  position: absolute;
+  right: -2px;
+  width: 53%;
+  min-width: 122px;
+  height: auto;
+  fill: none;
+  stroke: #12614988;
+  stroke-width: 0.85;
+  transition: transform 0.35s;
+}
+.new-chat:hover .threads {
+  transform: scale(1.15);
+}
+.sidebar .find-chat {
+  margin-bottom: 12px;
+  border: 1px solid #ffffff12;
+  border-radius: 11px;
+  color: var(--sub);
 }
 .nav-item,
 .settings,
@@ -307,12 +334,6 @@ nav {
 .nav-item svg,
 .settings svg {
   color: #acb1ba;
-}
-.nav-item .blue {
-  color: #84bbff;
-}
-.nav-item .amber {
-  color: #efc17d;
 }
 .nav-item kbd {
   font: inherit;
@@ -331,8 +352,13 @@ nav {
   min-height: 0;
 }
 .sidebar .eyebrow {
-  padding: 0 12px;
+  padding: 0 10px;
   margin: 0 0 11px;
+  font-size: 11px;
+  font-weight: 560;
+  color: #9daaa6;
+  letter-spacing: 0.35px;
+  text-transform: none;
 }
 .chat-list {
   overflow: auto;
@@ -356,7 +382,32 @@ nav {
   margin: 2px 0;
 }
 .chat-link.selected {
-  background: #222628;
+  background: #8eeace12;
+}
+.chat-link.selected > button {
+  color: var(--mint);
+}
+.stitch {
+  width: 7px;
+  height: 7px;
+  margin: 0 5px 0 2px;
+  border: 1px solid #73857f;
+  border-radius: 50%;
+  position: relative;
+  flex: none;
+}
+.chat-link:not(:last-child) .stitch::after {
+  content: '';
+  width: 1px;
+  height: 25px;
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  background: #35433f;
+}
+.selected .stitch {
+  background: var(--mint);
+  border-color: var(--mint);
 }
 .chat-link > button {
   min-width: 0;
@@ -386,24 +437,43 @@ nav {
   display: flex;
 }
 .connections {
-  margin: 8px 0 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 8px 0 21px;
 }
-.connections .nav-item {
-  height: 37px;
+.connections .eyebrow {
+  grid-column: 1 / -1;
 }
-.connections .nav-item .dot {
-  width: 6px;
-  height: 6px;
-}
-.connections .nav-item .muted {
+.integration-link {
+  height: 65px;
+  flex-direction: column;
   font-size: 11px;
-  color: #9299a1;
-  background: #202326;
-  padding: 3px 7px;
-  border-radius: 6px;
+  color: #bdc6c4;
+  gap: 7px;
 }
-.connections .nav-item:last-child {
-  color: #959ba4;
+.integration-link:hover {
+  background: var(--hover);
+  color: white;
+}
+.integration-link svg {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  color: #e0d8fa;
+  background: #25232e;
+  border-radius: 12px;
+}
+.integration-link svg.blue {
+  color: #98c6ff;
+  background: #182938;
+}
+.integration-link svg.amber {
+  color: #f4c283;
+  background: #30271d;
+}
+.integration-link:last-child svg {
+  color: #f4a69d;
+  background: #352222;
 }
 .settings {
   margin: 0 0 14px;

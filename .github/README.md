@@ -1,10 +1,10 @@
-# MCP-Powered AI Agent
+# Weave · MCP-Powered AI Agent
 
 A local chat app that connects Groq and Gemini to seven tools through the **Model Context Protocol (MCP)**. Follow each tool call in the activity panel and review outgoing Gmail messages before delivery.
 
 [20-second demo](../demo.webm) · [Architecture](#architecture) · [Quick start](#quick-start) · [Evaluation](#evaluation) · [Developer guide](../README.md)
 
-![MCP Agent chat with automatic provider selection, seven tools and the Activity panel control](chat.png)
+![Weave chat with automatic provider selection, seven tools and the Activity panel control](chat.png)
 
 ## Architecture
 

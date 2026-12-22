@@ -264,7 +264,7 @@ export function ChatArea(p: Props) {
                 <article className="exchange" key={i}>
                   <div className="user-msg">{turn.question}</div>
                   <div className="author">
-                    <img src="/mark.svg" alt="" width="22" /> MCP Agent
+                    <img src="/mark.svg" alt="" width="30" /> Weave
                     {live && <LoaderCircle className="spin" />}
                   </div>
                   {live && !turn.answer && (
@@ -334,14 +334,8 @@ export function ChatArea(p: Props) {
               ref={input}
               rows={1}
               maxLength={6000}
-              aria-label="Message MCP Agent"
-              placeholder={
-                p.busy
-                  ? 'Write a follow-up…'
-                  : empty
-                    ? 'Ask anything or try a suggestion below…'
-                    : 'Message MCP Agent…'
-              }
+              aria-label="Message Weave"
+              placeholder={p.busy ? 'Write a follow-up…' : 'Ask Weave anything…'}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {

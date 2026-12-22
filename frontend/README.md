@@ -1,6 +1,6 @@
-# MCP Agent in your browser
+# Weave in your browser
 
-Double-click **Open Chat.cmd** in this folder. It starts the local server if needed and opens [MCP Agent](http://127.0.0.1:8765). Once this workspace has been built, there is no terminal step for everyday use.
+Double-click **Open Chat.cmd** in this folder. It starts the local server if needed and opens [Weave](http://127.0.0.1:8765). Once this workspace has been built, there is no terminal step for everyday use.
 
 ## Test the backend
 

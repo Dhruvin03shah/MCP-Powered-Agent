@@ -8,10 +8,8 @@ import {
   FileText,
   Github,
   Globe2,
-  History,
   Mail,
   Menu,
-  MessagesSquare,
   PanelLeft,
   Pencil,
   Plus,
@@ -249,7 +247,7 @@ function App() {
           <aside className="sidebar">
             <div className="brand">
               <img width="31" src="/mark.svg" alt="" />
-              MCP Agent
+              Weave
               <button
                 title="Collapse sidebar"
                 aria-label="Collapse sidebar"
@@ -263,10 +261,17 @@ function App() {
               <button disabled={busy} className="primary new-chat" onClick={reset}>
                 <Plus />
                 New chat
+                <svg className="threads" viewBox="0 0 120 48" aria-hidden="true">
+                  {Array.from({ length: 18 }, (_, i) => (
+                    <path
+                      key={i}
+                      d={`M-6 ${75 - i} C45 ${50 - i * 5} 65 ${-60 + i * 9} 126 ${i * 2 - 4}`}
+                    />
+                  ))}
+                </svg>
               </button>
-              <button disabled={busy} className="nav-item" onClick={() => setView('search')}>
-                <Search />
-                Search chats<kbd>Ctrl K</kbd>
+              <button disabled={busy} className="nav-item find-chat" onClick={() => setView('search')}>
+                <Search /> Search chats<kbd>Ctrl K</kbd>
               </button>
               <button className="nav-item" onClick={() => lab()}>
                 <Wrench />
@@ -284,16 +289,11 @@ function App() {
             <div className="recent">
               <div className="eyebrow">Recent chats</div>
               <div className="chat-list">
-                {!chats.length && (
-                  <div className="no-chats">
-                    <History />
-                    No chats yet
-                  </div>
-                )}
+                {!chats.length && <div className="no-chats">Your chats will appear here.</div>}
                 {chats.map((c) => (
                   <div className={'chat-link ' + (current === c.id ? 'selected' : '')} key={c.id}>
                     <button title={c.title} disabled={busy} onClick={() => openChat(c)}>
-                      <MessagesSquare />
+                      <i className="stitch" aria-hidden="true" />
                       <span>{c.title}</span>
                     </button>
                     <div className="edit">
@@ -324,20 +324,15 @@ function App() {
                 const available = status?.tools.some((t) => t.name === name)
                 return (
                   <button
-                    className="nav-item"
+                    className="integration-link"
+                    aria-label={label}
+                    title={available ? label : label + ' offline'}
                     key={label}
                     onClick={() => (name === 'search_emails' ? setView('gmail') : lab(name))}
                     disabled={!available}
                   >
                     <Icon className={color} />
-                    {label}
-                    {name === 'search_emails' ? (
-                      <ChevronRight size={15} style={{ marginLeft: 'auto' }} />
-                    ) : available ? (
-                      <i className="dot" title="Tool available" />
-                    ) : (
-                      <span className="muted">Offline</span>
-                    )}
+                    <span>{label === 'Local notes' ? 'Notes' : label.split(' ')[0]}</span>
                   </button>
                 )
               })}

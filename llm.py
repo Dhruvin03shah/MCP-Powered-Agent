@@ -75,7 +75,7 @@ def stream_chat(client, request, on_delta):
 def runtime_messages(messages, provider, model):
     """Build fresh instructions for this attempt, including Auto failover."""
     identity = (
-        f"Today is {date.today().isoformat()} (local date). You are MCP Agent. "
+        f"Today is {date.today().isoformat()} (local date). You are Weave. "
         f"This response uses provider {provider.title()} and model ID {model}. "
         "Only mention identity or today's date when asked. For identity questions use this "
         "exact provider and model ID regardless of past messages. No lookup needed for either."
