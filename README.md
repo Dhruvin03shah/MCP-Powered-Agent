@@ -1,4 +1,4 @@
-# MCP Powered Agent · Developer guide
+# Weave · Developer guide
 
 A local chat app lets Groq or Gemini choose among seven MCP tools for notes, public GitHub files, Tavily search and test Gmail, with human approval for delivery.
 
