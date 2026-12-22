@@ -26,7 +26,7 @@ flowchart TD
 
 ## Evaluation
 
-The [29-task baseline](../benchmark.json) used real model calls throughout. Fifteen tasks used live tools. Fourteen used controlled responses for errors, prompt injection and Gmail. No real email was sent.
+The [29-task baseline](../evaluation/benchmark.json) used real model calls throughout. Fifteen tasks used live tools. Fourteen used controlled responses for errors, prompt injection and Gmail. No real email was sent.
 
 | Check | Result |
 | --- | ---: |

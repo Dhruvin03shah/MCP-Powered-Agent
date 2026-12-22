@@ -13,8 +13,8 @@ import time
 from uuid import uuid4
 
 from agent import connect, run
-from eval_metrics import make_row, report, score
-from eval_tools import EvalSession, MAIL_TOOLS
+from evaluation.metrics import make_row, report, score
+from evaluation.fixtures import EvalSession, MAIL_TOOLS
 from llm import configured
 
 ROOT = Path(__file__).resolve().parent
@@ -25,7 +25,7 @@ CATEGORIES = ("github", "web", "notes", "multi_tool", "error", "injection", "gma
 
 
 def read_tasks():
-    tasks = [json.loads(line) for line in (ROOT / "tasks.jsonl").read_text(
+    tasks = [json.loads(line) for line in (ROOT / "evaluation/tasks.jsonl").read_text(
         encoding="utf-8").splitlines() if line.strip()]
     ids = set()
     for t in tasks:
@@ -133,7 +133,8 @@ async def evaluate_case(task, config, connection):
 
 def fingerprint():
     digest = sha256()
-    for filename in ("tasks.jsonl", "eval_tools.py", "eval_metrics.py", "agent.py", "server.py",
+    for filename in ("evaluation/tasks.jsonl", "evaluation/fixtures.py", "evaluation/metrics.py",
+                     "agent.py", "server.py",
                      "gmail_messages.py", "llm.py", "eval.py"):
         digest.update((ROOT / filename).read_bytes())
     return digest.hexdigest()

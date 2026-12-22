@@ -26,7 +26,7 @@ import uvicorn
 
 import agent
 import eval as benchmark
-from eval_metrics import report
+from evaluation.metrics import report
 from llm import configured, ENDPOINTS
 from frontend import store
 
@@ -456,7 +456,8 @@ async def chat(body: Question):
 
 
 # Only the built browser bundle is public. Source, chat history and .env stay private.
-app.mount("/", StaticFiles(directory=ROOT / "dist", html=True))
+if (ROOT / "dist").is_dir():
+    app.mount("/", StaticFiles(directory=ROOT / "dist", html=True))
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=PORT, access_log=False)

@@ -15,21 +15,11 @@ from unittest.mock import AsyncMock, patch
 import httpx
 import agent
 import eval as bench
-import eval_metrics as metrics
-from eval_tools import EvalSession, fixture_text
+from evaluation import metrics
+from tests import reply
+from evaluation.fixtures import EvalSession, fixture_text
 import llm
 import server
-
-
-def reply(answer="", tool=None):
-    calls = None
-    if tool:
-        name, args = tool
-        data = dict(id="sample", type="function", function=dict(name=name, arguments=json.dumps(args)))
-        calls = [Obj(id="sample", function=Obj(**data["function"]), model_dump=lambda **kw: data)]
-    msg = Obj(content=answer, tool_calls=calls)
-    return Obj(choices=[Obj(finish_reason="tool_calls" if calls else "stop", message=msg)],
-               model="test", usage=Obj(prompt_tokens=10, completion_tokens=5, total_tokens=15))
 
 
 class ToolTests(unittest.TestCase):
@@ -382,7 +372,7 @@ class RunnerTests(unittest.IsolatedAsyncioTestCase):
 
 def check_report():
     """Return test names and verdicts only. Keep local paths and tracebacks out of the UI."""
-    from test_email_approval import ApprovalTests
+    from tests.test_gmail import ApprovalTests
     events = []
 
     class Checks(unittest.TestResult):

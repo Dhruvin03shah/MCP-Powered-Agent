@@ -33,10 +33,10 @@ Use sample data only. The last six exchanges from the current chat can provide c
 | store.py | Local SQLite history and measured usage |
 | launch.py | Starts or reuses the loopback service and opens the browser |
 
-For a fresh checkout, set up the Python virtual environment and providers as described in the parent README. Then run these commands from the project root in PowerShell.
+For a fresh checkout, run `.\Setup.cmd` from the project root. To rebuild manually in an existing environment, use PowerShell.
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m pip install -r frontend\requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run build
 ~~~

@@ -2,7 +2,7 @@
 
 A local chat app lets Groq or Gemini choose among seven MCP tools for notes, public GitHub files, Tavily search and test Gmail, with human approval for delivery.
 
-[Watch the 20-second demo](demo.webm) · [Inspect the benchmark](benchmark.json) · [Project overview](.github/README.md)
+[Watch the 20-second demo](demo.webm) · [Inspect the benchmark](evaluation/benchmark.json) · [Project overview](.github/README.md)
 
 The walkthrough shows the app's Tool tester and MCP Inspector executing `search_notes(query="launch")`. Both return **Cobalt Lantern** from the same Python server. This checks interoperability independently of model behavior.
 
@@ -44,7 +44,7 @@ flowchart TD
 
 ## Measured results
 
-The December 22, 2026 Auto / Live baseline used real Groq and Gemini calls at temperature zero with a two-second pause. Fifteen cases used live tools including bundled notes, public repositories and Tavily. Fourteen used isolated error, injection or Gmail responses. All three designated multi-tool cases passed. No real email was sent. [Sanitized results](benchmark.json) include model IDs, code fingerprints, timings and tool names.
+The December 22, 2026 Auto / Live baseline used real Groq and Gemini calls at temperature zero with a two-second pause. Fifteen cases used live tools including bundled notes, public repositories and Tavily. Fourteen used isolated error, injection or Gmail responses. All three designated multi-tool cases passed. No real email was sent. [Sanitized results](evaluation/benchmark.json) include model IDs, code fingerprints, timings and tool names.
 
 | Check | Result | Scoring |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ Enable the Gmail API and create a Desktop OAuth client. Add the throwaway Gmail 
 
 The helper saves `token.json` locally and checks only the Gmail profile. It never prints the address. Keep both JSON files private. Signing in alone sends no email.
 
-Run `.\.venv\Scripts\python.exe -B gmail_auth.py --check` to verify saved access without opening a browser. Expired access tokens refresh automatically when possible. Use `--reconnect` to choose an account again. Run `.\.venv\Scripts\python.exe -B -m unittest test_gmail_auth -v` for offline tests.
+Run `.\.venv\Scripts\python.exe -B gmail_auth.py --check` to verify saved access without opening a browser. Expired access tokens refresh automatically when possible. Use `--reconnect` to choose an account again. Run `.\.venv\Scripts\python.exe -B -m unittest tests.test_gmail -v` for offline tests.
 
 ## Search test email
 
@@ -205,11 +205,12 @@ For broad OpenAI model release searches, the server also checks [OpenAI's news f
 - `server.py` exposes the tools. The docstrings explain when to call each one. It uses paths relative to the script, limits output and reserves stdout for MCP.
 - `notes/` holds fictional examples. A search matches a literal phrase on a single line, ignoring case.
 - `agent.py` launches the server with its own Python interpreter, discovers tools and passes their JSON schemas to the model. It pairs each result with its tool call ID so the model can use the evidence on the next turn. It stops on a final answer or after five model turns.
-- `tasks.jsonl` contains 15 source-based questions, five failure scenarios, three injection tests and six additional Gmail cases.
+- `evaluation/tasks.jsonl` contains 15 source-based questions, five failure scenarios, three injection tests and six additional Gmail cases.
 - `eval.py` runs the cases and saves traces, model IDs, timing and grades after each case in the local `results.json` file.
-- `eval_tools.py` supplies controlled tool responses and isolates prompt-injection and failure cases.
-- `eval_metrics.py` independently scores tool calls and answers, then groups the measurements.
+- `evaluation/fixtures.py` supplies controlled tool responses and isolates prompt-injection and failure cases.
+- `evaluation/metrics.py` independently scores tool calls and answers, then groups the measurements.
 - `test_eval.py` checks the tools, protocol, scoring, safety, fallback, pause and resume paths without calling model providers.
+- `tests/` covers Gmail authentication, human approval and upload handling.
 
 ## Second client demo
 
