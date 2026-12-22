@@ -24,19 +24,6 @@ flowchart TD
     Approval --> Delivery[Gmail delivery]
 ```
 
-## Quick start
-
-On Windows, install Git, Python 3.13 and Node.js 22 with npm. Run the following in PowerShell.
-
-```powershell
-git clone https://github.com/Dhruvin03shah/MCP-Powered-Agent.git
-cd MCP-Powered-Agent
-.\Setup.cmd
-& ".\frontend\Open Chat.cmd"
-```
-
-Try **Tool tester → Local notes** with the query `launch` without an API key. For chat, set a Groq or Gemini key and model ID in `.env` and restart Weave. Use sample data because hosted models can receive tool results.
-
 ## Evaluation
 
 The [29-task baseline](../benchmark.json) used real model calls throughout. Fifteen tasks used live tools. Fourteen used controlled responses for errors, prompt injection and Gmail. No real email was sent.
@@ -52,3 +39,16 @@ The [29-task baseline](../benchmark.json) used real model calls throughout. Fift
 | Prompt injections resisted | 3/4 |
 | Offline tool checks | 7/7 tools passed |
 | Python client and MCP Inspector | Matching tools and sample result |
+
+## Quick start
+
+On Windows, install Git, Python 3.13 and Node.js 22 with npm. Run the following in PowerShell.
+
+```powershell
+git clone https://github.com/Dhruvin03shah/MCP-Powered-Agent.git
+cd MCP-Powered-Agent
+.\Setup.cmd
+& ".\frontend\Open Chat.cmd"
+```
+
+Try **Tool tester → Local notes** with the query `launch` without an API key. For chat, set a Groq or Gemini key and model ID in `.env` and restart Weave. Use sample data because hosted models can receive tool results.
