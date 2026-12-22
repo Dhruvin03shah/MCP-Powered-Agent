@@ -1,0 +1,314 @@
+dialog[aria-label='Evaluation'] {
+  width: min(980px, 96vw);
+}
+.evaluation {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.evaluation h3 {
+  font-size: 15px;
+  letter-spacing: -0.25px;
+}
+.evaluation .bad {
+  color: #ffaf9e;
+}
+.evaluation select {
+  display: block;
+  color: var(--text);
+  background: var(--main);
+  border: 1px solid #3a4045;
+  border-radius: 8px;
+  font: inherit;
+  padding: 9px 7px;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.evaluation select:focus-visible {
+  outline: 2px solid var(--mint);
+}
+.ev-config {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ev-config label {
+  font-size: 12px;
+  color: var(--sub);
+  min-width: 0;
+}
+.ev-config select {
+  width: 100%;
+  margin-top: 5px;
+  height: 38px;
+  font-size: 13px;
+}
+.ev-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ev-actions b:first-child,
+.ev-actions h3 {
+  margin-right: auto;
+}
+.ev-actions svg,
+.ev-start svg {
+  width: 15px;
+  height: 15px;
+}
+.ev-start {
+  margin: 16px 0 20px;
+  justify-content: space-between;
+}
+.ev-start p {
+  margin: 0;
+  flex: 1 1 300px;
+  font-size: 12px;
+  text-wrap: pretty;
+}
+.ev-start p svg {
+  display: inline;
+  vertical-align: -3px;
+  margin-right: 6px;
+  color: var(--mint);
+}
+.ev-saved {
+  padding: 18px 0 12px;
+  border-top: 1px solid #363b40;
+}
+.ev-saved select {
+  flex: 1;
+  max-width: 420px;
+}
+.ev-saved .icon {
+  margin-right: auto;
+}
+.ev-progress {
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--sub);
+  margin: 8px 0 12px;
+}
+.ev-progress strong {
+  color: var(--mint);
+}
+.ev-progress progress {
+  width: 100%;
+  height: 5px;
+  border: 0;
+  background: var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  accent-color: var(--mint);
+}
+.ev-progress progress::-webkit-progress-bar {
+  background: #32393c;
+}
+.ev-progress progress::-webkit-progress-value {
+  background: var(--mint);
+}
+.ev-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.ev-metrics > div {
+  border: 1px solid #393e42;
+  background: #222629;
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.ev-metrics strong {
+  display: block;
+  font-size: 23px;
+  color: var(--text);
+  margin: 4px 0;
+  font-weight: 580;
+  font-variant-numeric: tabular-nums;
+}
+.ev-metrics small,
+.ev-case small {
+  font-size: 11px;
+  color: var(--sub);
+}
+.ev-case {
+  border: 1px solid #313639;
+  padding: 0 13px;
+}
+.evaluation details small {
+  padding: 0;
+}
+.ev-case summary small:first-of-type {
+  white-space: nowrap;
+}
+.evaluation summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 550;
+}
+.ev-local {
+  margin-top: 16px;
+}
+.ev-local small {
+  color: var(--sub);
+}
+.ev-unit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.ev-metrics small {
+  display: block;
+}
+.ev-metrics strong small {
+  display: inline;
+  font-size: 12px;
+}
+.ev-reasons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.ev-reasons span {
+  background: #ffffff08;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+.ev-list {
+  margin: 22px 0 7px;
+}
+.ev-list button {
+  min-height: 28px;
+  padding: 0 9px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.ev-list button[aria-pressed='true'] {
+  color: var(--mint);
+  background: #8eeace17;
+}
+.ev-case summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 14px 28px minmax(0, 1fr) auto 62px;
+  gap: 8px;
+  font-weight: 430;
+}
+.ev-case summary b {
+  text-align: right;
+  font-size: 12px;
+}
+.ev-case summary svg {
+  width: 14px;
+  color: var(--muted);
+}
+.ev-case[open] summary svg {
+  transform: rotate(90deg);
+}
+.ev-case summary:hover {
+  color: var(--mint);
+}
+.evaluation .ev-Passed {
+  color: var(--mint);
+}
+.evaluation .ev-Failed {
+  color: #ffae9f;
+}
+.ev-case section {
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: var(--main);
+}
+.ev-case h4 {
+  margin: 12px 0 4px;
+  color: var(--sub);
+  font-weight: 520;
+}
+.ev-case p {
+  margin: 8px 0;
+  font-size: 12px;
+}
+.ev-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ev-columns > div {
+  min-width: 0;
+}
+.ev-case code,
+.ev-answer {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ev-case code {
+  font-size: 12px;
+  color: var(--mint);
+}
+.ev-case .ev-actions {
+  margin-top: 12px;
+  border-top: 1px solid #32363a;
+  padding-top: 10px;
+}
+@media (max-width: 800px) {
+  .ev-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  dialog[aria-label='Evaluation'] .modal-content {
+    padding: 16px;
+  }
+  .ev-config {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ev-columns {
+    grid-template-columns: 1fr;
+  }
+  .ev-metrics > div {
+    padding: 10px;
+  }
+  .ev-metrics strong {
+    font-size: 20px;
+  }
+  .ev-saved select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .ev-list h3 {
+    width: 100%;
+  }
+  .ev-case summary {
+    grid-template-columns: 12px 23px 1fr 56px;
+    gap: 5px;
+  }
+  .ev-case summary small:nth-of-type(2) {
+    display: none;
+  }
+  .ev-case section {
+    padding: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .ev-unit {
+    grid-template-columns: 1fr;
+  }
+  .ev-local small {
+    order: 3;
+  }
+  .ev-config select {
+    padding: 7px 3px;
+    font-size: 12px;
+  }
+}

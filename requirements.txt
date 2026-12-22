@@ -1,0 +1,8 @@
+mcp[cli]>=1.27,<2
+openai
+python-dotenv
+httpx
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+-r frontend/requirements.txt

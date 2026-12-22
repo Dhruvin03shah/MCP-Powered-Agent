@@ -1,0 +1,260 @@
+.email-review {
+  padding: 18px;
+  margin: 16px 0;
+  border: 1px solid #416458;
+  border-radius: 14px;
+  background: #1b2422;
+  color: var(--text);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.email-review strong {
+  color: var(--mint);
+}
+.email-review dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 12px 0;
+}
+.email-review dt,
+.email-review p {
+  color: var(--sub);
+  font-size: 13px;
+}
+.email-review dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.email-body,
+.field textarea {
+  background: var(--main);
+  color: var(--text);
+  padding: 12px;
+  border-radius: 9px;
+  white-space: pre-wrap;
+}
+.field textarea {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  border: 1px solid var(--line);
+}
+.email-review p {
+  margin: 12px 0;
+}
+.email-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+dialog[aria-label='Gmail'] {
+  width: min(680px, 95vw);
+}
+.mailbox {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mail-account,
+.mail-search,
+.mail-search label,
+.mail-filters,
+.mail-result,
+.mail-back {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mail-account {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.mail-account .mail-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #8ce7cd15;
+  color: var(--mint);
+  flex-shrink: 0;
+}
+.mail-account div {
+  flex: 1;
+  min-width: 0;
+}
+.mail-account b,
+.mail-reader small,
+.mail-list span,
+.mail-list small {
+  display: block;
+}
+.mail-account b,
+.mail-list b,
+.mail-list span {
+  overflow-wrap: anywhere;
+}
+.mail-account small,
+.mail-result.sent,
+.email-review .mail-result.sent,
+.mail-back {
+  color: var(--mint);
+}
+.mail-result.rejected,
+.email-review .mail-result.rejected {
+  color: #ffd28f;
+}
+.mail-result.failed,
+.email-review .mail-result.failed,
+.mailbox .mail-error,
+.mail-error {
+  color: #ffae9f;
+}
+.mail-result svg {
+  width: 17px;
+  flex: none;
+}
+.mail-confirm {
+  padding: 16px;
+  background: var(--main);
+  border-radius: 12px;
+}
+.mail-search label {
+  flex: 1;
+  min-width: 0;
+  background: var(--main);
+  border: 1px solid #414649;
+  border-radius: 10px;
+  padding: 0 11px;
+  height: 39px;
+  color: var(--sub);
+}
+.mail-search label:focus-within,
+.mail-edit textarea:focus {
+  border-color: var(--mint);
+}
+.mail-search input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  color: var(--text);
+}
+.mail-filters {
+  flex-wrap: wrap;
+  margin: 14px 0 20px;
+  gap: 7px;
+}
+.mail-filters .chip {
+  height: 28px;
+  font-size: 12px;
+}
+.mail-list {
+  display: grid;
+  gap: 8px;
+}
+.mail-list button {
+  padding: 14px 16px;
+  background: #222629;
+  justify-content: space-between;
+  border: 1px solid #383d41;
+  text-align: left;
+  border-radius: 12px;
+  line-height: 1.55;
+}
+.mail-list button:hover,
+.mail-filters button:hover {
+  border-color: #518173;
+  background: #21342f;
+}
+.mail-list button div {
+  min-width: 0;
+}
+.mail-list span {
+  font-size: 13px;
+  color: #d1d7da;
+}
+.mail-list small,
+.mail-reader small,
+.mailbox .mail-note {
+  font-size: 12px;
+  color: var(--sub);
+}
+.mail-list svg {
+  flex: none;
+  color: var(--mint);
+}
+.mail-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 32px 12px;
+  border: 1px dashed #3b4145;
+  border-radius: 14px;
+}
+.mail-empty svg {
+  color: var(--mint);
+  margin-bottom: 4px;
+}
+.mail-empty p {
+  margin: 0;
+}
+.mailbox .mail-note {
+  margin: 18px 0 0;
+}
+.mail-back {
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.mail-reader {
+  overflow-wrap: anywhere;
+}
+.mail-reader h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.mail-reader div {
+  white-space: pre-wrap;
+  margin: 16px 0;
+  line-height: 1.7;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--main);
+}
+.mail-edit {
+  margin-top: 14px;
+}
+.mail-edit textarea {
+  max-height: 320px;
+  min-height: 125px;
+}
+@media (max-width: 540px) {
+  .mail-search,
+  .mail-account {
+    flex-wrap: wrap;
+  }
+  .mail-search label {
+    flex-basis: 100%;
+  }
+  .mail-search button {
+    flex: 1;
+  }
+  .mail-account .mail-logo {
+    display: none;
+  }
+  .mail-account b {
+    font-size: 12px;
+  }
+  .mail-account .secondary {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .email-buttons {
+    gap: 6px;
+  }
+  .email-buttons button {
+    padding: 0 9px;
+  }
+}
